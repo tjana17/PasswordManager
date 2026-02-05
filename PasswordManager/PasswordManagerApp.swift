@@ -9,9 +9,27 @@ import SwiftUI
 
 @main
 struct PasswordManagerApp: App {
+    @StateObject private var appVM = AppViewModel()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(appVM)
         }
+    }
+}
+
+// MARK: - RootView.swift
+struct RootView: View {
+    @EnvironmentObject var appVM: AppViewModel
+    
+    var body: some View {
+        Group {
+            if appVM.isUnlocked {
+                MainSplitView()
+            } else {
+                LockScreenView()
+            }
+        }
+        .onAppear { appVM.startAutoLockTimer() }
     }
 }
